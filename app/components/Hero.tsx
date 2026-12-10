@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion"
-import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react"
+import { ArrowDown, Download, Eye, Github, Linkedin, Mail } from "lucide-react"
 import Image from "next/image"
 import Drops from "./Drops"
 import { EASE, INTRO } from "./motion"
@@ -140,14 +140,26 @@ export default function Hero() {
                   View my work
                   <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
                 </a>
-                <a
-                  href={site.cv}
-                  download
-                  className="group inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-medium transition-colors hover:bg-foreground hover:text-background"
-                >
-                  <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-                  Download CV
-                </a>
+                <div className="inline-flex items-stretch overflow-hidden rounded-full border text-sm font-medium">
+                  <a
+                    href={site.cv}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 py-2.5 pl-5 pr-4 transition-colors hover:bg-foreground hover:text-background"
+                  >
+                    <Eye className="h-4 w-4" />
+                    View CV
+                  </a>
+                  <a
+                    href={site.cv}
+                    download
+                    aria-label="Download CV"
+                    title="Download CV"
+                    className="group grid place-items-center border-l px-3.5 transition-colors hover:bg-foreground hover:text-background"
+                  >
+                    <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+                  </a>
+                </div>
                 <div className="flex gap-1.5 sm:ml-2">
                   {socials.map((s) => (
                     <a
@@ -207,14 +219,6 @@ export default function Hero() {
                   className="h-auto w-full transition-transform duration-700 hover:scale-105"
                 />
               </div>
-              <motion.div
-                className="absolute -bottom-4 -left-6 flex items-center gap-2 rounded-2xl border bg-card/90 px-3.5 py-2 shadow-lg backdrop-blur"
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: INTRO + 0.9, duration: 0.6, ease: EASE }}
-              >
-                <span className="font-script text-2xl leading-none text-primary">Class of 2026</span>
-              </motion.div>
               <motion.div
                 className="absolute -right-5 top-8 rounded-2xl border bg-card/90 px-3 py-2 text-center shadow-lg backdrop-blur"
                 initial={{ opacity: 0, x: 20 }}

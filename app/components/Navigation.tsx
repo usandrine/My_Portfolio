@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion"
-import { Download, Github, Linkedin, Moon, Sun } from "lucide-react"
+import { Download, Eye, Github, Linkedin, Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { EASE, INTRO } from "./motion"
 import { navItems, site } from "../data"
@@ -82,10 +82,11 @@ export default function Navigation() {
         <div className="relative flex items-center gap-2">
           <a
             href={site.cv}
-            download
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors hover:border-primary hover:text-primary sm:inline-flex"
           >
-            <Download className="h-3.5 w-3.5" /> Resume
+            <Eye className="h-3.5 w-3.5" /> View CV
           </a>
           <button
             onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
@@ -163,13 +164,14 @@ export default function Navigation() {
                   </ul>
                 </nav>
                 <div className="mt-2 flex items-center justify-between border-t px-3 pb-1 pt-3">
-                  <a
-                    href={site.cv}
-                    download
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
-                  >
-                    <Download className="h-3.5 w-3.5" /> Download CV
-                  </a>
+                  <div className="flex items-center gap-3 text-xs font-medium text-primary">
+                    <a href={site.cv} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:underline">
+                      <Eye className="h-3.5 w-3.5" /> View CV
+                    </a>
+                    <a href={site.cv} download className="inline-flex items-center gap-1.5 hover:underline">
+                      <Download className="h-3.5 w-3.5" /> Download
+                    </a>
+                  </div>
                   <div className="flex gap-3 text-muted-foreground">
                     <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-foreground">
                       <Github className="h-4 w-4" />

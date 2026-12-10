@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react"
 import { AnimatePresence, motion } from "framer-motion"
-import { ArrowUp, ArrowUpRight, Check, CheckCircle2, Copy, Download, Loader2, Send } from "lucide-react"
+import { ArrowUp, ArrowUpRight, Check, CheckCircle2, Copy, Download, Eye, Loader2, Send } from "lucide-react"
 import { EASE, Reveal, SectionHeading } from "./motion"
 import { site } from "../data"
 import Drops from "./Drops"
@@ -133,13 +133,23 @@ export default function Contact() {
                 </motion.li>
               ))}
             </ul>
-            <a
-              href={site.cv}
-              download
-              className="group mt-6 inline-flex items-center gap-2 rounded-full bg-[hsl(151_62%_50%)] px-5 py-2.5 text-sm font-medium text-[hsl(150_18%_6%)] transition-transform hover:-translate-y-0.5"
-            >
-              <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" /> Download my CV
-            </a>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href={site.cv}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[hsl(151_62%_50%)] px-5 py-2.5 text-sm font-medium text-[hsl(150_18%_6%)] transition-transform hover:-translate-y-0.5"
+              >
+                <Eye className="h-4 w-4" /> View my CV
+              </a>
+              <a
+                href={site.cv}
+                download
+                className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-medium transition-colors hover:border-[hsl(151_62%_50%)] hover:text-[hsl(151_62%_50%)]"
+              >
+                <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" /> Download
+              </a>
+            </div>
           </div>
 
           <Reveal delay={0.1}>

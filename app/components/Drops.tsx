@@ -15,15 +15,15 @@ export default function Drops({ count = 12, seed = 1, className = "" }: { count?
     <div aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
       {Array.from({ length: count }).map((_, i) => {
         const r = (k: number) => rand(seed * 100 + i * 7 + k)
-        const size = 3 + r(1) * 9 // px — tiny droplets
+        const size = 2 + r(1) * 3.5 // px — very small droplets
         const style = {
           left: `${r(2) * 100}%`,
           width: size,
           height: size * 1.12,
-          "--rise-duration": `${16 + r(3) * 18}s`,
-          "--rise-delay": `${-r(4) * 30}s`,
-          "--sway-duration": `${4 + r(5) * 5}s`,
-          "--sway": `${6 + r(6) * 18}px`,
+          "--rise-duration": `${45 + r(3) * 35}s`,
+          "--rise-delay": `${-r(4) * 80}s`,
+          "--sway-duration": `${9 + r(5) * 7}s`,
+          "--sway": `${3 + r(6) * 8}px`,
           "--drop-opacity": `${0.4 + r(7) * 0.45}`,
         } as CSSProperties
         return (
