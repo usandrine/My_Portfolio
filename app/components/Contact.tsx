@@ -1,132 +1,264 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Mail, Phone, MapPin, Github, Linkedin } from "lucide-react"
+import { useState, type FormEvent } from "react"
+import { AnimatePresence, motion } from "framer-motion"
+import { ArrowUp, ArrowUpRight, Check, CheckCircle2, Copy, Download, Loader2, Send } from "lucide-react"
+import { EASE, Reveal, SectionHeading } from "./motion"
+import { site } from "../data"
+import Drops from "./Drops"
+
+const links = [
+  { label: "GitHub", value: "github.com/usandrine", href: site.github },
+  { label: "LinkedIn", value: "in/umugwaneza-sandrine", href: site.linkedin },
+  { label: "Phone", value: site.phone, href: site.phoneHref },
+  { label: "Location", value: "Kicukiro, Kigali", href: null },
+]
+
+type Status = { state: "idle" | "sending" | "sent" } | { state: "error"; message: string; fallback?: boolean }
 
 export default function Contact() {
-  const contactInfo = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: "umusandrine001@gmail.com",
-      href: "mailto:umusandrine001@gmail.com",
-    },
-    {
-      icon: Phone,
-      label: "Phone",
-      value: "+250 783 639 809",
-      href: "tel:+250783639809",
-    },
-    {
-      icon: MapPin,
-      label: "Location",
-      value: "Kicukiro, Rwanda",
-      href: null,
-    },
-    {
-      icon: Github,
-      label: "GitHub",
-      value: "github.com/usandrine",
-      href: "https://github.com/usandrine",
-    },
-    {
-      icon: Linkedin,
-      label: "LinkedIn",
-      value: "linkedin.com/in/umugwaneza-sandrine",
-      href: "https://linkedin.com/in/umugwaneza-sandrine",
-    },
-  ]
+  const [copied, setCopied] = useState(false)
+  const [status, setStatus] = useState<Status>({ state: "idle" })
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(site.email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1800)
+    } catch {
+      window.location.href = `mailto:${site.email}`
+    }
+  }
+
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const form = e.currentTarget
+    const data = Object.fromEntries(new FormData(form))
+    setStatus({ state: "sending" })
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      })
+      const json = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        setStatus({ state: "error", message: json.error ?? "Something went wrong.", fallback: json.fallback })
+        return
+      }
+      form.reset()
+      setStatus({ state: "sent" })
+    } catch {
+      setStatus({ state: "error", message: "Network error — please try again.", fallback: true })
+    }
+  }
+
+  const field =
+    "w-full border-0 border-b-2 border-[hsl(45_14%_80%)] bg-transparent px-0 py-2 text-[0.95rem] outline-none transition-colors placeholder:text-[hsl(150_6%_38%)]/60 focus:border-[hsl(153_72%_32%)]"
+  const label = "mono text-[0.6rem] text-[hsl(150_6%_38%)]"
 
   return (
-    <section id="contact" className="py-20 bg-gray-50 dark:bg-gray-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Get In Touch</h2>
-          <div className="w-20 h-1 bg-green-600 mx-auto mb-4"></div>
-          <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            I'm always open to discussing new opportunities, collaborations, or just having a chat about technology and
-            software development.
-          </p>
-        </motion.div>
+    <section
+      id="contact"
+      className="relative overflow-hidden bg-[hsl(var(--ink))] pt-16 text-[hsl(45_30%_93%)] [--muted-foreground:45_8%_62%] [--primary:151_62%_50%] md:pt-24"
+    >
+      <Drops count={20} seed={7} />
+      <div className="container-x relative">
+        <SectionHeading
+          n="06"
+          kicker="Say hello"
+          title={"Let's build\nsomething"}
+          lede="Open to opportunities, collaborations or a chat about software. Send a message below — it lands straight in my inbox."
+        />
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
+        <Reveal className="flex flex-wrap items-center gap-3">
+          <a
+            href={`mailto:${site.email}`}
+            className="font-display group relative break-all text-[clamp(1.3rem,4vw,2.75rem)] font-extrabold leading-none"
           >
-            <Card>
-              <CardHeader>
-                <CardTitle>Contact Information</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {contactInfo.map((info) => (
-                  <div key={info.label} className="flex items-center space-x-3">
-                    <div className="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center">
-                      <info.icon className="h-5 w-5 text-white" />
+            {site.email}
+            <span className="absolute -bottom-1 left-0 h-0.5 w-full origin-right scale-x-0 bg-[hsl(151_62%_50%)] transition-transform duration-500 group-hover:origin-left group-hover:scale-x-100" />
+          </a>
+          <button
+            onClick={copy}
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1.5 transition-colors hover:border-[hsl(151_62%_50%)] hover:text-[hsl(151_62%_50%)]"
+            aria-live="polite"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={copied ? "y" : "n"}
+                className="mono inline-flex items-center gap-1.5 text-[0.62rem]"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+              >
+                {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                {copied ? "Copied" : "Copy"}
+              </motion.span>
+            </AnimatePresence>
+          </button>
+        </Reveal>
+
+        <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+          <div>
+            <ul className="divide-y divide-white/10 border-y border-white/10 text-sm">
+              {links.map((l, i) => (
+                <motion.li
+                  key={l.label}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.07, duration: 0.5, ease: EASE }}
+                >
+                  {l.href ? (
+                    <a
+                      href={l.href}
+                      target={l.href.startsWith("http") ? "_blank" : undefined}
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between py-3.5 transition-[padding] duration-300 hover:pl-2"
+                    >
+                      <span className="mono text-[0.62rem] opacity-60">{l.label}</span>
+                      <span className="flex items-center gap-2">
+                        {l.value}
+                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45 group-hover:text-[hsl(151_62%_50%)]" />
+                      </span>
+                    </a>
+                  ) : (
+                    <div className="flex items-center justify-between py-3.5">
+                      <span className="mono text-[0.62rem] opacity-60">{l.label}</span>
+                      <span>{l.value}</span>
                     </div>
-                    <div>
-                      <p className="font-medium text-gray-900 dark:text-white">{info.label}</p>
-                      {info.href ? (
-                        <a
-                          href={info.href}
-                          target={info.href.startsWith("http") ? "_blank" : undefined}
-                          rel={info.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                          className="text-blue-600 dark:text-blue-400 hover:underline"
+                  )}
+                </motion.li>
+              ))}
+            </ul>
+            <a
+              href={site.cv}
+              download
+              className="group mt-6 inline-flex items-center gap-2 rounded-full bg-[hsl(151_62%_50%)] px-5 py-2.5 text-sm font-medium text-[hsl(150_18%_6%)] transition-transform hover:-translate-y-0.5"
+            >
+              <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" /> Download my CV
+            </a>
+          </div>
+
+          <Reveal delay={0.1}>
+            <div className="relative overflow-hidden rounded-2xl bg-[hsl(45_30%_96%)] p-6 text-[hsl(150_18%_8%)] shadow-2xl sm:p-8">
+              <AnimatePresence mode="wait">
+                {status.state === "sent" ? (
+                  <motion.div
+                    key="sent"
+                    className="flex min-h-[22rem] flex-col items-center justify-center text-center"
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                  >
+                    <motion.div
+                      initial={{ scale: 0, rotate: -45 }}
+                      animate={{ scale: 1, rotate: 0 }}
+                      transition={{ type: "spring", stiffness: 260, damping: 14 }}
+                    >
+                      <CheckCircle2 className="h-14 w-14 text-[hsl(153_72%_32%)]" />
+                    </motion.div>
+                    <p className="font-display mt-4 text-2xl font-bold">Message sent!</p>
+                    <p className="font-script mt-1 text-2xl text-[hsl(153_72%_32%)]">Thank you</p>
+                    <p className="mt-2 max-w-xs text-sm text-[hsl(150_6%_38%)]">
+                      I&apos;ll get back to you soon. A confirmation has been sent to your inbox.
+                    </p>
+                    <button
+                      onClick={() => setStatus({ state: "idle" })}
+                      className="mt-6 text-sm font-medium underline underline-offset-4"
+                    >
+                      Send another message
+                    </button>
+                  </motion.div>
+                ) : (
+                  <motion.form key="form" onSubmit={submit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                    <p className="font-display text-2xl font-bold">Leave a note</p>
+                    <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                      <label className="block">
+                        <span className={label}>Your name</span>
+                        <input name="name" required minLength={2} maxLength={100} autoComplete="name" placeholder="Jane Doe" className={field} />
+                      </label>
+                      <label className="block">
+                        <span className={label}>Your email</span>
+                        <input name="email" type="email" required maxLength={200} autoComplete="email" placeholder="jane@company.com" className={field} />
+                      </label>
+                    </div>
+                    <label className="mt-5 block">
+                      <span className={label}>Subject</span>
+                      <input name="subject" maxLength={150} placeholder="Job opportunity, project, collaboration…" className={field} />
+                    </label>
+                    <label className="mt-5 block">
+                      <span className={label}>Message</span>
+                      <textarea
+                        name="message"
+                        required
+                        minLength={10}
+                        maxLength={5000}
+                        rows={4}
+                        placeholder="Tell me about your project…"
+                        className={`${field} resize-none`}
+                      />
+                    </label>
+                    {/* honeypot for bots — hidden from people */}
+                    <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+
+                    <AnimatePresence>
+                      {status.state === "error" && (
+                        <motion.p
+                          className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          role="alert"
                         >
-                          {info.value}
-                        </a>
-                      ) : (
-                        <p className="text-gray-600 dark:text-gray-300">{info.value}</p>
+                          {status.message}
+                          {status.fallback && (
+                            <>
+                              {" "}
+                              You can also email me at{" "}
+                              <a href={`mailto:${site.email}`} className="font-medium underline">
+                                {site.email}
+                              </a>
+                              .
+                            </>
+                          )}
+                        </motion.p>
                       )}
-                    </div>
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
-          </motion.div>
+                    </AnimatePresence>
 
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-          >
-            <Card>
-              <CardHeader>
-                <CardTitle>Send a Message</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <form className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <Input placeholder="First Name" />
-                    </div>
-                    <div>
-                      <Input placeholder="Last Name" />
-                    </div>
-                  </div>
-                  <Input type="email" placeholder="Email Address" />
-                  <Input placeholder="Subject" />
-                  <Textarea placeholder="Your Message" rows={5} />
-                  <Button className="w-full bg-green-600 hover:bg-green-700">Send Message</Button>
-                </form>
-              </CardContent>
-            </Card>
-          </motion.div>
+                    <button
+                      type="submit"
+                      disabled={status.state === "sending"}
+                      className="group mt-6 inline-flex items-center gap-2 rounded-full bg-[hsl(150_18%_8%)] px-6 py-3 text-sm font-medium text-[hsl(45_30%_96%)] transition-colors hover:bg-[hsl(153_72%_32%)] disabled:opacity-70"
+                    >
+                      {status.state === "sending" ? (
+                        <>
+                          Sending <Loader2 className="h-4 w-4 animate-spin" />
+                        </>
+                      ) : (
+                        <>
+                          Send message
+                          <Send className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-1" />
+                        </>
+                      )}
+                    </button>
+                  </motion.form>
+                )}
+              </AnimatePresence>
+            </div>
+          </Reveal>
         </div>
       </div>
+
+      <footer className="container-x relative mt-16 flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 sm:flex-row">
+        <p className="mono text-[0.62rem] opacity-60">© {new Date().getFullYear()} {site.name}</p>
+        <p className="font-script text-xl opacity-80">Designed &amp; built in Kigali</p>
+        <a href="#home" className="mono inline-flex items-center gap-1.5 text-[0.62rem] opacity-80 transition-opacity hover:opacity-100">
+          Back to top <ArrowUp className="h-3.5 w-3.5" />
+        </a>
+      </footer>
     </section>
   )
 }

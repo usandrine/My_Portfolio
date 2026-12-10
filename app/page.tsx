@@ -8,7 +8,7 @@ import Contact from "./components/Contact"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white dark:bg-gray-900">
+    <main id="main" className="min-h-screen">
       <Hero />
       <About />
       <Skills />
