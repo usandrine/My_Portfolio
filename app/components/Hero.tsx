@@ -67,16 +67,14 @@ export default function Hero() {
   const nameY = useTransform(scrollY, [0, 600], [0, 60])
 
   return (
-    <section id="home" aria-label="Introduction" className="relative flex min-h-[92svh] flex-col overflow-hidden pt-20">
+    <section id="home" aria-label="Introduction" className="relative flex min-h-[92svh] flex-col overflow-hidden pt-16 sm:pt-20">
       <Drops count={26} seed={3} />
-      <motion.div
+      <div
         aria-hidden
-        className="pointer-events-none absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-primary/20 blur-3xl"
-        animate={{ scale: [1, 1.15, 1], x: [0, -40, 0], y: [0, 30, 0] }}
-        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+        className="blob-drift pointer-events-none absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-primary/20 blur-3xl"
       />
 
-      <div className="container-x relative flex flex-1 flex-col justify-center py-8">
+      <div className="container-x relative flex flex-1 flex-col justify-start pb-8 pt-4 lg:justify-center lg:py-8">
         <motion.div
           className="flex flex-wrap items-center gap-3"
           initial={{ opacity: 0, y: 10 }}
@@ -90,7 +88,7 @@ export default function Hero() {
           <span className="mono hidden text-[0.65rem] text-muted-foreground sm:block">Kigali · Rwanda · UTC+2</span>
         </motion.div>
 
-        <div className="mt-6 grid items-center gap-14 lg:grid-cols-[1fr_auto]">
+        <div className="mt-5 grid items-center gap-7 sm:mt-6 lg:grid-cols-[1fr_auto] lg:gap-14">
           <div>
             <motion.h1
               style={{ y: nameY }}
@@ -102,7 +100,7 @@ export default function Hero() {
                   className="block"
                   initial={{ y: "105%" }}
                   animate={{ y: 0 }}
-                  transition={{ duration: 1, delay: INTRO, ease: EASE }}
+                  transition={{ duration: 0.8, delay: INTRO, ease: EASE }}
                 >
                   Umugwaneza
                 </motion.span>
@@ -112,7 +110,7 @@ export default function Hero() {
                   className="block pl-[5vw]"
                   initial={{ y: "105%" }}
                   animate={{ y: 0 }}
-                  transition={{ duration: 1, delay: INTRO + 0.1, ease: EASE }}
+                  transition={{ duration: 0.8, delay: INTRO + 0.08, ease: EASE }}
                 >
                   Sandrine<span className="text-primary">.</span>
                 </motion.span>
@@ -122,17 +120,18 @@ export default function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: INTRO + 0.35, duration: 0.8, ease: EASE }}
+              transition={{ delay: INTRO + 0.25, duration: 0.6, ease: EASE }}
             >
-              <p className="mt-7 text-xl leading-snug sm:text-2xl">
-                Full-stack engineer. I build <Rotator />
+              <p className="mt-6 text-lg leading-snug sm:mt-7 sm:text-2xl">
+                Full-stack engineer. I build <br className="sm:hidden" />
+                <Rotator />
               </p>
-              <p className="mt-3 max-w-xl text-[0.95rem] text-muted-foreground">
+              <p className="mt-3 max-w-xl text-[0.9rem] text-muted-foreground sm:text-[0.95rem]">
                 Two years building web applications — from enterprise HR software to e-commerce and AI-powered tools —
                 with React, Next.js, TypeScript, Node.js and Spring Boot.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7">
                 <a
                   href="#projects"
                   className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-[0_10px_30px_-10px_hsl(var(--primary))] transition-transform hover:-translate-y-0.5"
@@ -176,11 +175,11 @@ export default function Hero() {
                 </div>
               </div>
 
-              <dl className="mt-9 flex flex-wrap gap-x-10 gap-y-4">
+              <dl className="mt-8 grid grid-cols-3 gap-4 sm:mt-9 sm:flex sm:flex-wrap sm:gap-x-10 sm:gap-y-4">
                 {facts.map(([n, l]) => (
                   <div key={l}>
                     <dt className="sr-only">{l}</dt>
-                    <dd className="font-display text-3xl font-extrabold">{n}</dd>
+                    <dd className="font-display text-2xl font-extrabold sm:text-3xl">{n}</dd>
                     <dd className="mono text-[0.62rem] text-muted-foreground">{l}</dd>
                   </div>
                 ))}
@@ -191,44 +190,38 @@ export default function Hero() {
           {/* portrait */}
           <motion.div
             style={{ y: cardY }}
-            className="relative mx-auto w-[13rem] sm:w-[15rem] lg:w-[17rem]"
+            className="relative order-first ml-1 w-[10.5rem] sm:w-[13rem] lg:order-none lg:mx-auto lg:w-[17rem]"
             initial={{ opacity: 0, scale: 0.9, y: 40 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ delay: INTRO + 0.25, duration: 1, ease: EASE }}
+            transition={{ delay: INTRO, duration: 0.7, ease: EASE }}
           >
             {/* soft rotating halo */}
-            <motion.div
+            <div
               aria-hidden
-              className="absolute -inset-5 rounded-[2.5rem] bg-[conic-gradient(from_0deg,hsl(var(--primary)/0.35),transparent_40%,hsl(var(--primary)/0.25),transparent_80%)] blur-2xl"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+              className="spin-slow absolute -inset-3 rounded-[2.5rem] lg:-inset-5 bg-[conic-gradient(from_0deg,hsl(var(--primary)/0.35),transparent_40%,hsl(var(--primary)/0.25),transparent_80%)] blur-2xl"
             />
-            <motion.div
-              className="relative"
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <div className="overflow-hidden rounded-[2rem] border-4 border-card shadow-[0_30px_60px_-25px_rgba(0,0,0,0.5)]">
+            <div className="float-y relative">
+              <div className="overflow-hidden rounded-[1.6rem] border-[3px] border-card lg:rounded-[2rem] lg:border-4 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.5)]">
                 <Image
                   src="/sandrine.jpg"
                   alt="Umugwaneza Sandrine in graduation cap and gown"
                   width={900}
                   height={900}
                   priority
-                  sizes="(min-width: 1024px) 17rem, 15rem"
+                  sizes="(min-width: 1024px) 17rem, (min-width: 640px) 13rem, 10.5rem"
                   className="h-auto w-full transition-transform duration-700 hover:scale-105"
                 />
               </div>
               <motion.div
-                className="absolute -right-5 top-8 rounded-2xl border bg-card/90 px-3 py-2 text-center shadow-lg backdrop-blur"
+                className="absolute -right-12 top-6 rounded-2xl sm:-right-5 sm:top-8 border bg-card/90 px-3 py-2 text-center shadow-lg backdrop-blur"
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: INTRO + 1.05, duration: 0.6, ease: EASE }}
+                transition={{ delay: INTRO + 0.6, duration: 0.5, ease: EASE }}
               >
                 <p className="font-display text-lg font-extrabold leading-none">B.Sc.</p>
                 <p className="mono text-[0.55rem] text-muted-foreground">Software Eng.</p>
               </motion.div>
-            </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>
@@ -237,7 +230,7 @@ export default function Hero() {
         className="marquee relative border-y bg-card/60 py-3 backdrop-blur"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: INTRO + 0.6, duration: 0.8 }}
+        transition={{ delay: INTRO + 0.3, duration: 0.6 }}
         aria-hidden
       >
         <div className="flex w-max animate-marquee">

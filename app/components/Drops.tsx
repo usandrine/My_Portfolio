@@ -27,7 +27,7 @@ export default function Drops({ count = 12, seed = 1, className = "" }: { count?
           "--drop-opacity": `${0.4 + r(7) * 0.45}`,
         } as CSSProperties
         return (
-          <span key={i} className="drop-rise" style={style}>
+          <span key={i} className={i % 2 ? "drop-rise max-sm:hidden" : "drop-rise"} style={style}>
             <span className="drop-sway">
               <span className="drop" />
             </span>

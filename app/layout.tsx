@@ -4,7 +4,6 @@ import { Bricolage_Grotesque, Cookie, Inter, JetBrains_Mono } from "next/font/go
 import "./globals.css"
 import { ThemeProvider } from "./components/theme-provider"
 import Navigation from "./components/Navigation"
-import Preloader from "./components/Preloader"
 import MotionProvider from "./components/MotionProvider"
 import { site } from "./data"
 
@@ -62,10 +61,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f5ef" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d1210" },
-  ],
+  themeColor: "#0d1210",
 }
 
 const jsonLd = {
@@ -99,9 +95,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <MotionProvider>
-            <Preloader />
             <Navigation />
             {children}
           </MotionProvider>

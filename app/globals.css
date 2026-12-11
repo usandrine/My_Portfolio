@@ -201,7 +201,15 @@
     transform: translateX(var(--sway)) rotate(6deg);
   }
 }
+/* ---------- ambient motion (CSS, compositor-only) ---------- */
+.blob-drift { animation: blob-drift 14s ease-in-out infinite; will-change: transform; }
+.spin-slow { animation: spin-slow 18s linear infinite; will-change: transform; }
+.float-y { animation: float-y 6s ease-in-out infinite; }
+@keyframes blob-drift { 50% { transform: translate(-40px, 30px) scale(1.15); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes float-y { 50% { transform: translateY(-10px); } }
 @media (prefers-reduced-motion: reduce) {
+  .blob-drift, .spin-slow, .float-y { animation: none; }
   .drop-rise {
     display: none;
   }

@@ -228,7 +228,7 @@ export default function Projects() {
   const firstUndeployed = visible.findIndex((p) => !p.liveUrl)
 
   return (
-    <section id="projects" className="py-16 md:py-24">
+    <section id="projects" className="py-12 md:py-24">
       <div className="container-x">
         <SectionHeading
           n="03"

@@ -77,7 +77,7 @@ export default function Education() {
   const line = useSpring(scrollYProgress, { stiffness: 100, damping: 24 })
 
   return (
-    <section id="experience" className="border-y bg-card/50 py-16 md:py-24">
+    <section id="experience" className="border-y bg-card/50 py-12 md:py-24">
       <div className="container-x">
         <SectionHeading n="04" kicker="Journey" title={"Experience &\neducation"} />
 

@@ -96,7 +96,7 @@ export default function Certifications() {
   }, [open])
 
   return (
-    <section id="certifications" className="py-16 md:py-24">
+    <section id="certifications" className="py-12 md:py-24">
       <div className="container-x">
         <SectionHeading n="05" kicker="Credentials" title={"Certifications"} lede="Click any certificate to view it." />
 

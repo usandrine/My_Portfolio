@@ -20,7 +20,7 @@ const groups = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative overflow-hidden border-y bg-card/50 py-16 md:py-24">
+    <section id="skills" className="relative overflow-hidden border-y bg-card/50 py-12 md:py-24">
       <Drops count={16} seed={5} />
       <div className="container-x relative">
         <SectionHeading

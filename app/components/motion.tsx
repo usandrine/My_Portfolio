@@ -4,7 +4,7 @@ import { motion, type Variants } from "framer-motion"
 import type React from "react"
 
 /** Seconds until the preloader has lifted; hero animations start after this. */
-export const INTRO = 1.6
+export const INTRO = 0.15
 export const EASE = [0.2, 0.8, 0.2, 1] as const
 
 export function Reveal({
@@ -44,7 +44,7 @@ export const rise: Variants = {
 /** Numbered section heading: "01 — About" kicker, big title revealed line-by-line, rule that draws in. */
 export function SectionHeading({ n, kicker, title, lede }: { n: string; kicker: string; title: string; lede?: string }) {
   return (
-    <div className="mb-10 md:mb-12">
+    <div className="mb-7 md:mb-12">
       <motion.div
         className="flex items-center gap-4 text-muted-foreground"
         initial={{ opacity: 0 }}

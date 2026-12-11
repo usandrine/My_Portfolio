@@ -71,7 +71,7 @@ export default function Navigation() {
       }`}
       initial={{ y: -80 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.8, delay: INTRO - 0.2, ease: EASE }}
+      transition={{ duration: 0.8, delay: 0, ease: EASE }}
     >
       <div className="container-x flex h-14 items-center justify-between">
         <button onClick={() => go("home")} className="flex items-baseline gap-1" aria-label="Back to top">

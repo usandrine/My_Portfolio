@@ -29,7 +29,7 @@ const principles = [
 
 export default function About() {
   return (
-    <section id="about" className="py-16 md:py-24">
+    <section id="about" className="py-12 md:py-24">
       <div className="container-x">
         <SectionHeading n="01" kicker="About me" title={"A builder\nfrom Kigali"} />
 
@@ -100,7 +100,7 @@ export default function About() {
         <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-3">
           {principles.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.1} className="h-full">
-              <div className="h-full bg-background p-6 transition-colors hover:bg-card">
+              <div className="h-full bg-background p-5 sm:p-6 transition-colors hover:bg-card">
                 <span className="mono text-primary">0{i + 1}</span>
                 <h3 className="font-display mt-2 text-lg font-bold">{p.title}</h3>
                 <p className="mt-1.5 text-sm text-muted-foreground">{p.body}</p>
