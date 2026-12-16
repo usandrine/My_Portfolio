@@ -56,6 +56,14 @@ const projects: Project[] = [
     featured: true,
   },
   {
+    title: "Gradedman — AI Exam Platform",
+    description:
+      "An AI-powered platform that generates exam questions from uploaded learning materials, enables students to take exams online, and automatically marks answers and returns results.",
+    technologies: ["Next.js", "Node.js", "Express", "TypeORM", "PostgreSQL", "pgvector", "Claude API"],
+    category: "ai",
+    liveUrl: "https://gradedman.vercel.app",
+  },
+  {
     title: "FreshGuard — IoT-AI Food Preservation",
     description:
       "Final-year project: ESP32 sensors stream storage conditions to a React dashboard with live alerts, and a Random Forest model predicts spoilage with 96% accuracy.",
@@ -80,14 +88,6 @@ const projects: Project[] = [
     liveUrl: "https://full-basic-student-management-syste.vercel.app/",
   },
   // ---- not yet deployed ----
-  {
-    title: "Gradedman — AI Exam Platform",
-    description:
-      "An AI-powered platform that generates exam questions from uploaded learning materials, enables students to take exams online, and automatically marks answers and returns results.",
-    technologies: ["Next.js", "Node.js", "Express", "TypeORM", "PostgreSQL", "pgvector", "Claude API"],
-    category: "ai",
-    status: "In development",
-  },
   {
     title: "Health Care Appointment System",
     description: "Appointment booking with patient registration, doctor scheduling and secured endpoints.",
