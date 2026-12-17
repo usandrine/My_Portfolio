@@ -40,12 +40,12 @@ const projects: Project[] = [
     featured: true,
   },
   {
-    title: "Pizzeria",
-    description: "A responsive pizzeria website built with React, presenting the menu and brand with interactive components.",
-    technologies: ["React.js", "JavaScript", "CSS"],
-    category: "frontend",
-    liveUrl: "https://reactwebsite-taupe.vercel.app/",
-    featured: true,
+    title: "Gradedman — AI Exam Platform",
+    description:
+      "An AI-powered platform that generates exam questions from uploaded learning materials, enables students to take exams online, and automatically marks answers and returns results.",
+    technologies: ["Next.js", "Node.js", "Express", "TypeORM", "PostgreSQL", "pgvector", "Claude API"],
+    category: "ai",
+    liveUrl: "https://gradedman.vercel.app",
   },
   {
     title: "Live Sportz — Match Centre",
@@ -56,12 +56,12 @@ const projects: Project[] = [
     featured: true,
   },
   {
-    title: "Gradedman — AI Exam Platform",
-    description:
-      "An AI-powered platform that generates exam questions from uploaded learning materials, enables students to take exams online, and automatically marks answers and returns results.",
-    technologies: ["Next.js", "Node.js", "Express", "TypeORM", "PostgreSQL", "pgvector", "Claude API"],
-    category: "ai",
-    liveUrl: "https://gradedman.vercel.app",
+    title: "Pizzeria",
+    description: "A responsive pizzeria website built with React, presenting the menu and brand with interactive components.",
+    technologies: ["React.js", "JavaScript", "CSS"],
+    category: "frontend",
+    liveUrl: "https://reactwebsite-taupe.vercel.app/",
+    featured: true,
   },
   {
     title: "FreshGuard — IoT-AI Food Preservation",
